@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Para Cristian 💗</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #ffffff, #ffe4ef);
+            min-height: 100vh;
+            color: #633447;
+            overflow-x: hidden;
+        }
+
+        .pantalla {
+            min-height: 100vh;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            position: relative;
+        }
+
+        .pantalla.activa {
+            display: flex;
+            animation: aparecer 1s ease;
+        }
+
+        .contenido {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            background: rgba(255,255,255,0.95);
+            padding: 45px 30px;
+            border-radius: 35px;
+            box-shadow: 0 15px 50px rgba(220, 100, 150, 0.18);
+            position: relative;
+            z-index: 2;
+        }
+
+        .corazon {
+            font-size: 65px;
+            animation: latido 1.4s infinite;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #e86a9b;
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #e86a9b;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .pequeno {
+            font-size: 15px;
+            color: #a87589;
+        }
+
+        button {
+            border: none;
+            background: linear-gradient(135deg, #f58db5, #e96b9b);
+            color: white;
+            padding: 15px 32px;
+            border-radius: 30px;
+            font-size: 17px;
+            cursor: pointer;
+            margin: 8px;
+            transition: 0.3s;
+            box-shadow: 0 7px 20px rgba(233, 107, 155, 0.25);
+        }
+
+        button:hover {
+            transform: scale(1.06);
+            box-shadow: 0 10px 25px rgba(233, 107, 155, 0.35);
+        }
+
+        .contador {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .tiempo {
+            background: #fff1f6;
+            border-radius: 20px;
+            padding: 20px 10px;
+            border: 1px solid #ffd1e2;
+        }
+
+        .numero {
+            display: block;
+            font-size: 30px;
+            font-weight: bold;
+            color: #e86a9b;
+        }
+
+        .etiqueta {
+            font-size: 13px;
+            color: #9c6a7e;
+        }
+
+        .tarjetas {
+            display: grid;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .tarjeta {
+            background: #fff5f8;
+            padding: 22px;
+            border-radius: 20px;
+            border: 1px solid #ffd6e5;
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(220, 100, 150, 0.12);
+        }
+
+        .tarjeta span {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .carta {
+            text-align: left;
+            background: #fffafb;
+            border: 2px solid #ffd4e4;
+            padding: 30px 25px;
+            border-radius: 20px;
+            margin-top: 25px;
+            box-shadow: inset 0 0 25px rgba(240, 140, 175, 0.06);
+        }
+
+        .carta p {
+            font-size: 17px;
+        }
+
+        .frase-grande {
+            font-size: 27px;
+            color: #df6293;
+            font-weight: bold;
+            margin: 30px 0;
+        }
+
+        .final {
+            background: linear-gradient(135deg, #fff, #ffe0ec);
+        }
+
+        .final .contenido {
+            background: rgba(255,255,255,0.97);
+        }
+
+        .firma {
+            font-size: 27px;
+            color: #e86a9b;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+
+        .corazon-flotante {
+            position: fixed;
+            bottom: -50px;
+            font-size: 25px;
+            pointer-events: none;
+            z-index: 10;
+            animation: subir 7s linear forwards;
+        }
+
+        .estrella {
+            position: fixed;
+            color: #f2a4c2;
+            font-size: 18px;
+            pointer-events: none;
+            animation: parpadear 2s infinite;
+        }
+
+        .secreto {
+            opacity: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 1s ease;
+        }
+
+        .secreto.mostrar {
+            opacity: 1;
+            max-height: 2000px;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes latido {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        @keyframes subir {
+            from {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-110vh) rotate(30deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes parpadear {
+            0%, 100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 500px) {
+
+            .contenido {
+                padding: 35px 20px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            .numero {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<!-- =====================================
+     PANTALLA 1 - PORTADA
+===================================== -->
+
+<section class="pantalla activa" id="pantalla1">
+
+    <div class="contenido">
+
+        <div class="corazon">💗</div>
+
+        <h1>Para Cristian</h1>
+
+        <p>
+            Hice algo especialmente para ti...
+        </p>
+
+        <p class="pequeno">
+            Así que tómate unos minutos y llega hasta el final. 🤍
+        </p>
+
+        <button onclick="siguiente(2)">
+            Comenzar 💌
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PANTALLA 2 - 10 MESES
+===================================== -->
+
+<section class="pantalla" id="pantalla2">
+
+    <div class="contenido">
+
+        <div class="corazon">⏳💗</div>
+
+        <h2>10 meses contigo</h2>
+
+        <p>
+            Diez meses pueden parecer solamente
+            una cantidad de tiempo...
+        </p>
+
+        <p>
+            pero para mí significan muchísimo más.
+        </p>
+
+        <p>
+            Significan conversaciones, risas, momentos,
+            cariño y una persona que poco a poco se
+            convirtió en alguien demasiado importante
+            para mí.
+        </p>
+
+        <div class="contador">
+
+            <div class="tiempo">
+                <span class="numero" id="meses">9</span>
+                <span class="etiqueta">MESES</span>
+            </div>
+
+            <div class="tiempo">
+                <span class="numero" id="dias">0</span>
+                <span class="etiqueta">DÍAS</span>
+            </div>
+
+            <div class="tiempo">
+                <span class="numero" id="horas">0</span>
+                <span class="etiqueta">HORAS</span>
+            </div>
+
+            <div class="tiempo">
+                <span class="numero" id="minutos">0</span>
+                <span class="etiqueta">MINUTOS</span>
+            </div>
+
+        </div>
+
+        <p class="pequeno">
+            Y espero que sigamos sumando muchísimos más. ❤️
+        </p>
+
+        <button onclick="siguiente(3)">
+            Continuar 💗
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PANTALLA 3 - REFLEXIÓN
+===================================== -->
+
+<section class="pantalla" id="pantalla3">
+
+    <div class="contenido">
+
+        <div class="corazon">🌷</div>
+
+        <h2>No sé en qué momento...</h2>
+
+        <p>
+            No sé exactamente en qué momento
+            dejaste de ser simplemente alguien
+            con quien hablaba...
+        </p>
+
+        <p>
+            y comenzaste a ser alguien que
+            esperaba encontrar cada día.
+        </p>
+
+        <p>
+            Alguien con quien quería compartir
+            mis cosas, mis pensamientos,
+            mis risas y hasta mis días malos.
+        </p>
+
+        <p class="frase-grande">
+            Y ahora eres una parte demasiado
+            especial de mi vida. ❤️
+        </p>
+
+        <button onclick="siguiente(4)">
+            Continuar 💗
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PANTALLA 4 - COSAS QUE ME ENCANTAN
+===================================== -->
+
+<section class="pantalla" id="pantalla4">
+
+    <div class="contenido">
+
+        <div class="corazon">💭</div>
+
+        <h2>Cosas que me encantan de ti</h2>
+
+        <p>
+            Podría hacer una lista interminable,
+            pero empecemos por algunas...
+        </p>
+
+        <div class="tarjetas">
+
+            <div class="tarjeta">
+                <span>💗</span>
+                Tu forma de hablar conmigo.
+            </div>
+
+            <div class="tarjeta">
+                <span>😂</span>
+                La forma en que consigues hacerme reír.
+            </div>
+
+            <div class="tarjeta">
+                <span>🤍</span>
+                La confianza que tenemos.
+            </div>
+
+            <div class="tarjeta">
+                <span>✨</span>
+                Todo lo que eres y todo lo que estás construyendo.
+            </div>
+
+            <div class="tarjeta">
+                <span>🥹</span>
+                Y simplemente... tú.
+            </div>
+
+        </div>
+
+        <button onclick="siguiente(5)">
+            Seguir leyendo 💌
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PANTALLA 5 - CARTA
+===================================== -->
+
+<section class="pantalla" id="pantalla5">
+
+    <div class="contenido">
+
+        <div class="corazon">💌</div>
+
+        <h2>Ahora sí...</h2>
+
+        <p>
+            Esta es la parte que realmente quería
+            que leyeras.
+        </p>
+
+        <button onclick="abrirCarta()">
+            Abrir mi carta ❤️
+        </button>
+
+        <div id="carta" class="carta secreto">
+
+            <p>
+                <strong>Mi amor, Cristian...</strong>
+            </p>
+
+            <p>
+                Hoy quiero recordarte algo que quizás
+                no te digo todas las veces que debería:
+                <strong>te amo.</strong> ❤️
+            </p>
+
+            <p>
+                Ya son 10 meses compartiendo
+                conversaciones, momentos, risas,
+                sueños y tantas cosas que han hecho
+                que poco a poco te conviertas en una
+                parte demasiado importante de mi vida.
+            </p>
+
+            <p>
+                Y si hay algo que quiero que tengas
+                siempre presente es que
+                <strong>estoy orgullosa de ti.</strong>
+            </p>
+
+            <p>
+                Orgullosa de la persona que eres,
+                de todo lo que haces, de cada esfuerzo,
+                de cada meta que persigues y de todo
+                lo que estás construyendo para tu futuro.
+            </p>
+
+            <p>
+                <strong>Te admiro como no tienes idea.</strong>
+                Admiro tu forma de ser, tu manera de
+                enfrentar las cosas y todo lo que llevas
+                dentro.
+            </p>
+
+            <p>
+                Quiero que nunca dudes de lo increíble
+                que eres ni de todo lo que eres capaz
+                de lograr.
+            </p>
+
+            <p>
+                Y entre tantas cosas bonitas que me han
+                pasado, siempre termino dándole gracias
+                a Dios por haberte puesto en mi camino.
+                🤍
+            </p>
+
+            <p>
+                Porque tener un hombre como tú en mi vida
+                es algo que valoro muchísimo.
+            </p>
+
+            <p>
+                No sé exactamente qué nos tenga preparado
+                el futuro, pero sí sé algo:
+            </p>
+
+            <p class="frase-grande">
+                Quiero una vida contigo. ❤️
+            </p>
+
+            <p>
+                Quiero seguir compartiendo momentos contigo,
+                crecer juntos, cumplir sueños, celebrar
+                nuestros logros, apoyarnos cuando las cosas
+                se pongan difíciles y seguir construyendo
+                esto tan bonito que tenemos.
+            </p>
+
+            <p>
+                Quiero que algún día podamos mirar atrás
+                y decir:
+            </p>
+
+            <p>
+                <em>
+                    “Mira todo lo que vivimos para llegar hasta aquí.”
+                </em>
+            </p>
+
+            <p>
+                Gracias por estos 10 meses, por cada
+                conversación, por cada sonrisa que me has
+                sacado y simplemente por ser tú.
+            </p>
+
+            <p>
+                <strong>Te amo, Cristian.</strong>
+            </p>
+
+            <p>
+                Y espero que estos 10 meses sean solamente
+                el comienzo de una historia muchísimo más larga.
+            </p>
+
+            <p class="frase-grande">
+                Te elegiría una y otra vez. ❤️
+            </p>
+
+            <p class="firma">
+                Con todo mi amor,<br>
+                tu monita 🐒💗
+            </p>
+
+        </div>
+
+        <br>
+
+        <button onclick="siguiente(6)">
+            Todavía falta algo... 👀
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PANTALLA 6 - ÚLTIMA COSA
+===================================== -->
+
+<section class="pantalla" id="pantalla6">
+
+    <div class="contenido">
+
+        <div class="corazon">🥹💗</div>
+
+        <h2>Una última cosa...</h2>
+
+        <p>
+            Si llegaste hasta aquí,
+            quiero que sepas que hice todo esto
+            porque eres demasiado importante para mí.
+        </p>
+
+        <p>
+            No necesitaba una fecha especial
+            para decirte todo esto.
+        </p>
+
+        <p>
+            Simplemente necesitaba recordarte
+            cuánto significas para mí.
+        </p>
+
+        <button onclick="siguiente(7)">
+            Abrir la sorpresa ❤️
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PANTALLA 7 - FINAL
+===================================== -->
+
+<section class="pantalla final" id="pantalla7">
+
+    <div class="contenido">
+
+        <div class="corazon">💗</div>
+
+        <h1>Te amo, Cristian</h1>
+
+        <p>
+            Gracias por estos 10 meses.
+        </p>
+
+        <p>
+            Gracias por llegar a mi vida,
+            por quedarte y por hacer que tantos
+            días sean más bonitos.
+        </p>
+
+        <p class="frase-grande">
+            Quiero una vida contigo. 🤍
+        </p>
+
+        <p>
+            Y si pudiera volver al día en que
+            empezamos a hablar...
+        </p>
+
+        <p>
+            <strong>
+                te elegiría otra vez.
+            </strong>
+        </p>
+
+        <div class="firma">
+            Tu monita 🐒💗
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+
+/* =====================================
+   FECHA EN QUE COMENZARON A HABLAR
+
+   1 DE NOVIEMBRE DE 2025
+===================================== */
+
+const FECHA_INICIO =
+    new Date("2025-11-01T00:00:00");
+
+
+/* =====================================
+   CAMBIAR DE PANTALLA
+===================================== */
+
+function siguiente(numero) {
+
+    document.querySelectorAll(".pantalla")
+        .forEach(pantalla => {
+            pantalla.classList.remove("activa");
+        });
+
+    document.getElementById("pantalla" + numero)
+        .classList.add("activa");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    if (numero === 7) {
+        crearMuchosCorazones();
+    }
+}
+
+
+/* =====================================
+   ABRIR CARTA
+===================================== */
+
+function abrirCarta() {
+
+    const carta =
+        document.getElementById("carta");
+
+    carta.classList.add("mostrar");
+
+    crearCorazones();
+
+    setTimeout(() => {
+
+        carta.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 300);
+}
+
+
+/* =====================================
+   CONTADOR
+===================================== */
+
+function actualizarContador() {
+
+    const ahora = new Date();
+
+    let diferencia =
+        ahora - FECHA_INICIO;
+
+    if (diferencia < 0) {
+        diferencia = 0;
+    }
+
+    const segundos =
+        Math.floor(diferencia / 1000);
+
+    const minutos =
+        Math.floor(segundos / 60);
+
+    const horas =
+        Math.floor(minutos / 60);
+
+    const dias =
+        Math.floor(horas / 24);
+
+    const meses =
+        Math.floor(dias / 30.44);
+
+
+    document.getElementById("meses")
+        .textContent = meses;
+
+    document.getElementById("dias")
+        .textContent = dias % 30;
+
+    document.getElementById("horas")
+        .textContent = horas % 24;
+
+    document.getElementById("minutos")
+        .textContent = minutos % 60;
+}
+
+
+actualizarContador();
+
+setInterval(
+    actualizarContador,
+    1000
+);
+
+
+/* =====================================
+   CORAZONES FLOTANTES
+===================================== */
+
+function crearCorazones() {
+
+    for (let i = 0; i < 15; i++) {
+
+        const corazon =
+            document.createElement("div");
+
+        corazon.className =
+            "corazon-flotante";
+
+        const corazones = [
+            "💗",
+            "💕",
+            "💖",
+            "💓",
+            "❤️"
+        ];
+
+        corazon.innerHTML =
+            corazones[
+                Math.floor(
+                    Math.random() *
+                    corazones.length
+                )
+            ];
+
+        corazon.style.left =
+            Math.random() * 100 + "vw";
+
+        corazon.style.animationDelay =
+            Math.random() * 3 + "s";
+
+        corazon.style.fontSize =
+            (18 + Math.random() * 20) + "px";
+
+        document.body.appendChild(corazon);
+
+
+        setTimeout(() => {
+            corazon.remove();
+        }, 8000);
+    }
+}
+
+
+/* =====================================
+   MUCHOS CORAZONES PARA EL FINAL
+===================================== */
+
+function crearMuchosCorazones() {
+
+    for (let i = 0; i < 50; i++) {
+
+        setTimeout(() => {
+
+            const corazon =
+                document.createElement("div");
+
+            corazon.className =
+                "corazon-flotante";
+
+            const corazones = [
+                "💗",
+                "💕",
+                "💖",
+                "💓",
+                "❤️"
+            ];
+
+            corazon.innerHTML =
+                corazones[
+                    Math.floor(
+                        Math.random() *
+                        corazones.length
+                    )
+                ];
+
+            corazon.style.left =
+                Math.random() * 100 + "vw";
+
+            corazon.style.animationDuration =
+                (4 + Math.random() * 5) + "s";
+
+            document.body.appendChild(corazon);
+
+
+            setTimeout(() => {
+                corazon.remove();
+            }, 9000);
+
+        }, i * 100);
+    }
+}
+
+
+/* =====================================
+   ESTRELLITAS
+===================================== */
+
+function crearEstrellas() {
+
+    for (let i = 0; i < 25; i++) {
+
+        const estrella =
+            document.createElement("div");
+
+        estrella.className =
+            "estrella";
+
+        estrella.innerHTML = "✦";
+
+        estrella.style.left =
+            Math.random() * 100 + "vw";
+
+        estrella.style.top =
+            Math.random() * 100 + "vh";
+
+        estrella.style.animationDelay =
+            Math.random() * 3 + "s";
+
+        document.body.appendChild(estrella);
+    }
+}
+
+
+crearEstrellas();
+
+</script>
+
+</body>
+</html>
